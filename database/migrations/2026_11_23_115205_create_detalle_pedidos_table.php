@@ -10,12 +10,19 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('detalle_pedidos', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('detalle_pedidos', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('pedido_id')->constrained('pedidos')->cascadeOnDelete();
+        $table->foreignId('producto_id')->constrained('productos')->restrictOnDelete();
+        $table->unsignedInteger('cantidad');
+        $table->decimal('precio_unitario', 8, 2);
+        $table->decimal('subtotal', 10, 2);
+        $table->timestamps();
+
+        $table->unique(['pedido_id', 'producto_id']);
+    });
+}
 
     /**
      * Reverse the migrations.
