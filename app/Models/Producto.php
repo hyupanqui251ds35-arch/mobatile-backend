@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Builder;
 
 class Producto extends Model
 {
@@ -20,6 +21,23 @@ class Producto extends Model
         'stock',
         'activo',
     ];
+    public const CATEGORIAS = [
+    'cafe'  => 'Café de Especialidad',
+    'cacao' => 'Derivados de Cacao',
+    'pack'  => 'Packs y Combos',
+    ];
+
+    public function scopeActivos(Builder $consulta): void
+    {
+        $consulta->where('activo', true);
+    }
+
+    public function scopeDeCategoria(Builder $consulta, ?string $categoria): void
+    {
+        if ($categoria) {
+            $consulta->where('categoria', $categoria);
+        }
+    }
 
     protected function casts(): array
     {
