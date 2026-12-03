@@ -29,16 +29,18 @@
 @endforelse
 
 <div class="acciones">
-    <a href="{{ route('productos.edit', $producto) }}" role="button">Editar</a>
+    @if (auth()->user()->tieneRol('administrador'))
+        <a href="{{ route('productos.edit', $producto) }}" role="button">Editar</a>
 
-    <form method="POST" action="{{ route('productos.estado', $producto) }}"
-          onsubmit="return confirm('¿Cambiar el estado de este producto?')">
-        @csrf
-        @method('PATCH')
-        <button type="submit" class="secondary">
-            {{ $producto->activo ? 'Desactivar' : 'Activar' }}
-        </button>
-    </form>
+        <form method="POST" action="{{ route('productos.estado', $producto) }}"
+              onsubmit="return confirm('¿Cambiar el estado de este producto?')">
+            @csrf
+            @method('PATCH')
+            <button type="submit" class="secondary">
+                {{ $producto->activo ? 'Desactivar' : 'Activar' }}
+            </button>
+        </form>
+    @endif
 
     <a href="{{ route('productos.index') }}">Volver al listado</a>
 </div>

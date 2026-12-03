@@ -32,9 +32,9 @@
     </div>
 </form>
 
-<p>
-    <a href="{{ route('productos.create') }}" role="button">+ Registrar producto</a>
-</p>
+@if (auth()->user()->tieneRol('administrador'))
+    <p><a href="{{ route('productos.create') }}" role="button">+ Registrar producto</a></p>
+@endif
 
 <table>
     <thead>

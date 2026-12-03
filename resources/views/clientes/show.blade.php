@@ -25,13 +25,19 @@
 @endforelse
 
 <div class="acciones">
-    <a href="{{ route('clientes.edit', $cliente) }}" role="button">Editar</a>
-    <form method="POST" action="{{ route('clientes.destroy', $cliente) }}"
-          onsubmit="return confirm('¿Eliminar a este cliente?')">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="secondary">Eliminar</button>
-    </form>
+    @if (auth()->user()->tieneRol('administrador', 'ventas'))
+        <a href="{{ route('clientes.edit', $cliente) }}" role="button">Editar</a>
+    @endif
+
+    @if (auth()->user()->tieneRol('administrador'))
+        <form method="POST" action="{{ route('clientes.destroy', $cliente) }}"
+              onsubmit="return confirm('¿Eliminar a este cliente?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="secondary">Eliminar</button>
+        </form>
+    @endif
+
     <a href="{{ route('clientes.index') }}">Volver al listado</a>
 </div>
 @endsection
