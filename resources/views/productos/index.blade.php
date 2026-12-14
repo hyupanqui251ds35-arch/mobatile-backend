@@ -67,5 +67,5 @@
     </tbody>
 </table>
 
-{{ $productos->links('pagination::simple-default') }}
+{{ $productos->links('pagination::simple-tailwind') }}
 @endsection

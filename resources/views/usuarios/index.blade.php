@@ -39,5 +39,5 @@
     </tbody>
 </table>
 
-{{ $usuarios->links('pagination::simple-default') }}
+{{ $usuarios->links('pagination::simple-tailwind') }}
 @endsection
